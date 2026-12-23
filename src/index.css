@@ -1,0 +1,268 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #02050a;
+  --bg-secondary: #06101e;
+  --electric-blue: #008cff;
+  --neon-cyan: #00e5ff;
+  --bright-blue: #006eff;
+  --text-primary: #f5f8ff;
+  --text-secondary: #9bafc4;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  background-color: #02050a;
+}
+
+body {
+  background: #02050a;
+  color: #f5f8ff;
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Precision cyber scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #02050a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #006eff, #00e5ff);
+  border-radius: 999px;
+}
+
+.display {
+  font-family: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+
+.wrap {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
+  }
+}
+
+/* Modern Ultra-3D Obsidian Cyber-Glass Container */
+.holo-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(8, 20, 38, 0.86), rgba(2, 6, 12, 0.94));
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: 14px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(245, 248, 255, 0.1),
+    inset 0 0 32px rgba(0, 140, 255, 0.05);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.holo-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    130deg,
+    rgba(0, 229, 255, 0.55),
+    rgba(0, 140, 255, 0.08) 42%,
+    rgba(0, 110, 255, 0.42)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+}
+
+.holo-card:hover {
+  border-color: rgba(0, 229, 255, 0.55);
+  box-shadow:
+    0 30px 76px rgba(0, 0, 0, 0.82),
+    0 0 36px rgba(0, 140, 255, 0.18),
+    inset 0 1px 0 rgba(0, 229, 255, 0.24);
+}
+
+.holo-card:hover::before {
+  opacity: 1;
+}
+
+/* Precision Tactical Corner Reticles for 3D Viewports */
+.cyber-frame {
+  position: relative;
+  border: 1px solid rgba(0, 229, 255, 0.26);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(6, 16, 30, 0.85), rgba(2, 5, 10, 0.94));
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.8),
+    inset 0 0 32px rgba(0, 140, 255, 0.07);
+}
+
+.cyber-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, #00e5ff 14px, transparent 14px) 0 0 / 100% 2px no-repeat,
+    linear-gradient(to bottom, #00e5ff 14px, transparent 14px) 0 0 / 2px 100% no-repeat,
+    linear-gradient(to left, #00e5ff 14px, transparent 14px) 100% 100% / 100% 2px no-repeat,
+    linear-gradient(to top, #00e5ff 14px, transparent 14px) 100% 100% / 2px 100% no-repeat;
+  opacity: 0.55;
+}
+
+/* Tactical Section Divider */
+.section-rule {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(0, 229, 255, 0.55), rgba(0, 140, 255, 0.2) 45%, transparent);
+}
+
+/* Interactive Cyber HUD Buttons */
+.btn-cyber {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.72rem 1.4rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  background: rgba(6, 16, 30, 0.78);
+  color: #f5f8ff;
+  font-family: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.84rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.btn-cyber:hover {
+  transform: translateY(-2px);
+  border-color: #00e5ff;
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.28), inset 0 0 14px rgba(0, 140, 255, 0.16);
+  background: rgba(8, 22, 42, 0.94);
+}
+
+.btn-cyber-primary {
+  background: linear-gradient(135deg, #008cff 0%, #006eff 55%, #00e5ff 125%);
+  border-color: rgba(0, 229, 255, 0.85);
+  color: #02050a;
+  font-weight: 700;
+  box-shadow: 0 0 30px rgba(0, 140, 255, 0.42);
+}
+
+.btn-cyber-primary:hover {
+  box-shadow: 0 0 42px rgba(0, 229, 255, 0.62);
+  background: linear-gradient(135deg, #1ea4ff 0%, #008cff 55%, #42efff 125%);
+}
+
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 140, 255, 0.38);
+  background: rgba(6, 16, 30, 0.85);
+  color: #f5f8ff;
+  font-size: 0.76rem;
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.tech-chip:hover {
+  border-color: #00e5ff;
+  color: #00e5ff;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.25);
+}
+
+.cyber-field {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  border-radius: 10px;
+  background: rgba(2, 5, 10, 0.9);
+  border: 1px solid rgba(155, 175, 196, 0.24);
+  padding: 0.82rem 0.98rem;
+  color: #f5f8ff;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cyber-field:focus {
+  outline: none;
+  border-color: #00e5ff;
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.16);
+}
+
+.hud-grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 3px;
+}
+
+/* Custom cursor active on fine-pointer desktop devices */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor select {
+  cursor: text !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
